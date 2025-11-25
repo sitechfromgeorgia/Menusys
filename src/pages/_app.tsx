@@ -38,13 +38,13 @@ const MyApp: AppType<{ messages?: AbstractIntlMessages; session: Session | null 
                     { content: "minimum-scale=1, initial-scale=1, width=device-width", name: "viewport" },
                 ]}
                 openGraph={{
-                    images: [{ url: `${env.NEXT_PUBLIC_PROD_URL}/menufic_banner.jpg` }],
-                    siteName: "menufic.com",
+                    images: [{ url: `${env.NEXT_PUBLIC_PROD_URL}/menusys_banner.jpg` }],
+                    siteName: "menusys.com",
                     type: "website",
                     url: env.NEXT_PUBLIC_PROD_URL,
                 }}
                 themeColor={theme.light.primary[6]}
-                titleTemplate="Menufic - %s"
+                titleTemplate="Menusys - %s"
                 twitter={{ cardType: "summary_large_image" }}
             />
             <ColorSchemeProvider colorScheme={colorScheme} toggleColorScheme={toggleColorScheme}>

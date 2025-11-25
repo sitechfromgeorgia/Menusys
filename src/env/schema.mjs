@@ -26,7 +26,7 @@ export const serverSchema = z.object({
     SENTRY_AUTH_TOKEN: z.string().optional(),
     SENTRY_ORG: z.string().optional(),
     SENTRY_PROJECT: z.string().optional(),
-    TEST_MENUFIC_USER_LOGIN_KEY: z.string().optional(),
+    TEST_MENUSYS_USER_LOGIN_KEY: z.string().optional(),
 });
 
 /**
@@ -43,7 +43,7 @@ export const clientSchema = z.object({
     NEXT_PUBLIC_MAX_MENUS_PER_RESTAURANT: z.string().regex(/^\d+$/).default("5"),
     NEXT_PUBLIC_MAX_MENU_ITEMS_PER_CATEGORY: z.string().regex(/^\d+$/).default("20"),
     NEXT_PUBLIC_MAX_RESTAURANTS_PER_USER: z.string().regex(/^\d+$/).default("5"),
-    NEXT_PUBLIC_PROD_URL: z.string().optional().default("https://menufic.com"),
+    NEXT_PUBLIC_PROD_URL: z.string().optional().default("https://menusys.com"),
     NEXT_PUBLIC_SAMPLE_MENU_ID: z.string().optional(),
     NEXT_PUBLIC_SENTRY_DSN: z.string().optional(),
 });

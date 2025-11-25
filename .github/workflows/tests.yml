@@ -14,15 +14,15 @@ jobs:
         runs-on: ubuntu-latest
         env:
             SKIP_ENV_VALIDATION: true
-            DATABASE_URL: "postgresql://user:password@localhost:34837/menufic_db"
+            DATABASE_URL: "postgresql://user:password@localhost:34837/menusys_db"
             NEXTAUTH_URL: "http://localhost:3000"
             NEXTAUTH_SECRET: r+v39W_FAKE_SECRET_lc9KcXEW0=
             IMAGEKIT_PUBLIC_KEY: ${{secrets.TEST_IMAGEKIT_PUBLIC_KEY}}
             IMAGEKIT_PRIVATE_KEY: ${{secrets.TEST_IMAGEKIT_PRIVATE_KEY}}
             NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT: ${{secrets.TEST_NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT}}
             IMAGEKIT_BASE_FOLDER: ${{secrets.TEST_IMAGEKIT_BASE_FOLDER}}
-            TEST_MENUFIC_USER_LOGIN_KEY: l+C9A_FAKE_LOGIN_KEY_KZK7w==
-            TEST_MENUFIC_BASE_URL: http://localhost:3000
+            TEST_MENUSYS_USER_LOGIN_KEY: l+C9A_FAKE_LOGIN_KEY_KZK7w==
+            TEST_MENUSYS_BASE_URL: http://localhost:3000
             GITHUB_CLIENT_ID: ${{secrets.TEST_GITHUB_CLIENT_ID}}
             GITHUB_CLIENT_SECRET: ${{secrets.TEST_GITHUB_CLIENT_SECRET}}
             GOOGLE_CLIENT_ID: ${{secrets.TEST_GOOGLE_CLIENT_ID}}
@@ -32,7 +32,7 @@ jobs:
               with:
                 username: user
                 password: password
-                database: menufic_db
+                database: menusys_db
                 port: 34837
               id: postgres
             - uses: actions/checkout@v3

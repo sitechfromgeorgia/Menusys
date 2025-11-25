@@ -2,9 +2,9 @@ version: "3.6"
 
 services:
 
-  menufic:
-    image: l4rm4nd/menufic:latest
-    container_name: menufic
+  menusys:
+    image: l4rm4nd/menusys:latest
+    container_name: menusys
     env_file:
       - .env
     expose:
@@ -15,11 +15,11 @@ services:
 
   mariadb:
     image: lscr.io/linuxserver/mariadb:latest
-    container_name: menufic-db
+    container_name: menusys-db
     env_file:
       - .env
     expose:
       - 3306
     volumes:
-      - ${DOCKER_VOLUME_STORAGE:-/mnt/docker-volumes}/menufic/mariadb:/config
+      - ${DOCKER_VOLUME_STORAGE:-/mnt/docker-volumes}/menusys/mariadb:/config
     restart: unless-stopped
