@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import { BackgroundImage, Box, Button, Container, Stack, Title, Transition } from "@mantine/core";
+import { Box, Button, Container, Stack, Title, Transition } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 
 import { useStyles } from "./style";
 import { LoginOptions } from "../LoginOptions";
+import { AnimatedBackground3D } from "../AnimatedBackground";
 
 export const Hero: FC = () => {
     const { classes, theme } = useStyles();
@@ -17,8 +18,10 @@ export const Hero: FC = () => {
     const tCommon = useTranslations("common");
 
     return (
-        <BackgroundImage className={classes.headerBg} mih="calc(100vh - 60px)" src="/landing-hero-bg.svg">
-            <Container h="100%" size="lg">
+        <Box className={classes.hero3dWrapper}>
+            <AnimatedBackground3D />
+            <Box className={classes.heroGradientOverlay} />
+            <Container h="100%" size="lg" sx={{ position: "relative", zIndex: 2 }}>
                 <Stack className={classes.containerStack}>
                     <Title className={classes.titleText} color={theme.colors.dark[5]} weight="lighter">
                         {t("tagLine1")}
@@ -58,6 +61,6 @@ export const Hero: FC = () => {
                     </Box>
                 </Stack>
             </Container>
-        </BackgroundImage>
+        </Box>
     );
 };
