@@ -26,5 +26,5 @@ jobs:
           context: .
           file: Dockerfile
           push: true
-          tags: l4rm4nd/menufic:latest
+          tags: l4rm4nd/menusys:latest
           platforms: linux/amd64

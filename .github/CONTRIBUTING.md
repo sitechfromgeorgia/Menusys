@@ -1,4 +1,4 @@
-# Contributing to Menufic
+# Contributing to Menusys
 
 We love your input! We want to make contributing to this project as easy and transparent as possible, whether it's:
 
@@ -34,9 +34,9 @@ In short, when you submit code changes, your submissions are understood to be un
 
 ## Deployment
 
--   Menufic is deployed via [Vercel](https://vercel.com) and new deployments will be manually triggered by maintainers after verifying the changes.
+-   Menusys is deployed via [Vercel](https://vercel.com) and new deployments will be manually triggered by maintainers after verifying the changes.
 
-## Report bugs using Github's [issues](https://github.com/kaje94/menufic/issues)
+## Report bugs using Github's [issues](https://github.com/kaje94/menusys/issues)
 
 We use GitHub issues to track public bugs. Report a bug by [opening a new issue](); it's that easy!
 

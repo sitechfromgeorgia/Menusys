@@ -28,7 +28,7 @@ export const authOptions: NextAuthOptions = {
         }),
         CredentialsProvider({
             authorize(credentials) {
-                if (env.TEST_MENUFIC_USER_LOGIN_KEY && credentials?.loginKey === env.TEST_MENUFIC_USER_LOGIN_KEY) {
+                if (env.TEST_MENUSYS_USER_LOGIN_KEY && credentials?.loginKey === env.TEST_MENUSYS_USER_LOGIN_KEY) {
                     return { email: "testUser@gmail.com", id: "testUser", image: "", name: "Test User" };
                 }
                 // If you return null then an error will be displayed advising the user to check their details.

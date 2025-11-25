@@ -41,17 +41,17 @@ const clickWhenEnabled = async (elementId: string, pageRef: Page) => {
 test.beforeAll(async ({ browser }) => {
     // Login using the loginKey before accessing the dashboard
     page = await browser.newPage();
-    expect(process.env.TEST_MENUFIC_USER_LOGIN_KEY).toBeTruthy();
-    await page.goto(`${process.env.TEST_MENUFIC_BASE_URL}/auth/signin-test-user`);
-    if (process.env.TEST_MENUFIC_USER_LOGIN_KEY) {
-        await page.getByLabel("Login Key").fill(process.env.TEST_MENUFIC_USER_LOGIN_KEY);
+    expect(process.env.TEST_MENUSYS_USER_LOGIN_KEY).toBeTruthy();
+    await page.goto(`${process.env.TEST_MENUSYS_BASE_URL}/auth/signin-test-user`);
+    if (process.env.TEST_MENUSYS_USER_LOGIN_KEY) {
+        await page.getByLabel("Login Key").fill(process.env.TEST_MENUSYS_USER_LOGIN_KEY);
     }
     await page.getByTestId("submit-test-login").click();
-    await expect(page).toHaveURL(`${process.env.TEST_MENUFIC_BASE_URL}/restaurant`);
+    await expect(page).toHaveURL(`${process.env.TEST_MENUSYS_BASE_URL}/restaurant`);
 });
 
 test("should add new restaurant", async () => {
-    await page.goto(`${process.env.TEST_MENUFIC_BASE_URL}/restaurant`);
+    await page.goto(`${process.env.TEST_MENUSYS_BASE_URL}/restaurant`);
     await page.getByTestId("add-new-restaurant").click();
     await page.getByLabel("Name").fill(restaurantName);
     await page.getByLabel("Location").fill("No 25, Colombo, Sri Lanka");
@@ -95,7 +95,7 @@ test("should add & delete second banner", async () => {
 });
 
 test("should add & edit menu", async () => {
-    await page.goto(`${process.env.TEST_MENUFIC_BASE_URL}/restaurant`);
+    await page.goto(`${process.env.TEST_MENUSYS_BASE_URL}/restaurant`);
     await page.getByTestId(`restaurant-card-${restaurantName}`).click();
     await page.getByTestId("manage-menus-card").click();
     await page.getByTestId("add-new-menu-button").click();
@@ -196,7 +196,7 @@ test("should publish & unpublish menu", async ({ browser }) => {
 
     // open the menu from the explore page
     const explorePagePromise = previewPage.waitForEvent("popup");
-    await previewPage.goto(`${process.env.TEST_MENUFIC_BASE_URL}/explore`);
+    await previewPage.goto(`${process.env.TEST_MENUSYS_BASE_URL}/explore`);
     await previewPage.getByTestId(`explore-card ${restaurantName}`).click();
     const explorePage = await explorePagePromise;
     await isFilledMenuPage(explorePage);
@@ -212,7 +212,7 @@ test("should publish & unpublish menu", async ({ browser }) => {
 
 test.afterAll(async () => {
     // Deleting the restaurant should clear all data related to it and its sub entities
-    await page.goto(`${process.env.TEST_MENUFIC_BASE_URL}/restaurant`);
+    await page.goto(`${process.env.TEST_MENUSYS_BASE_URL}/restaurant`);
     const updatedCard = page.getByTestId(`restaurant-card-${restaurantName}`);
     await updatedCard.getByTestId("edit-delete-options").click();
     await page.getByTestId("menu-item-delete").click();

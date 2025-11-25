@@ -72,7 +72,7 @@ export const ContactUs: FC<{ contactUsRef: MutableRefObject<HTMLDivElement> }> =
                                     email: values.email,
                                     message: values.message,
                                     name: values.name,
-                                    subject: `Menufic | ${values.subject}`,
+                                    subject: `Menusys | ${values.subject}`,
                                 })
                             );
                         })}

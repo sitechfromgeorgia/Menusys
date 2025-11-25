@@ -22,7 +22,7 @@ const useStyles = createStyles((theme) => {
     };
 });
 
-/** Logo link component to be used to display Menufic branding */
+/** Logo link component to be used to display Menusys branding */
 export const Logo: FC = () => {
     const { classes } = useStyles();
 
